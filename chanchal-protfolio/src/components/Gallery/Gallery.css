@@ -1,0 +1,842 @@
+/* =========================================================
+   MY ART COLLECTION SECTION (Gallery)
+   Matches Attached Design Reference EXACTLY:
+   - Left side: "MY ART COLLECTION", "My Art Collection.", description,
+     View All button with circular arrow, drag-and-drop hint.
+   - Right side: Clean grid of 10 artwork cards in 2 rows of 5 cards.
+   - Warm cinematic gold lighting, subtle reflections, premium shadows.
+   - Subtle 3D tilt & gold glow on hover, without excessive rotation.
+   - Card 1 ("Portrait of a Boy") signature illuminated gold border.
+   - Preserves drag-and-drop reordering with localStorage persistence.
+   - Responsive and perfectly aligned without overflow.
+   ========================================================= */
+
+.gallery-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 120px 4vw 110px;
+  background: radial-gradient(
+      ellipse 90% 70% at 75% 45%,
+      rgba(45, 32, 16, 0.45) 0%,
+      rgba(20, 15, 10, 0.8) 55%,
+      #070605 100%
+    ),
+    #070605;
+  color: #f5efe6;
+  overflow: hidden;
+  box-sizing: border-box;
+  z-index: 4;
+  isolation: isolate;
+}
+
+/* Subtle top hairline section divider */
+.gallery-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(223, 178, 106, 0.15) 20%,
+    rgba(223, 178, 106, 0.4) 50%,
+    rgba(223, 178, 106, 0.15) 80%,
+    transparent 100%
+  );
+}
+
+/* Ambient warm golden glow behind the artwork grid */
+.gallery-ambient-glow {
+  position: absolute;
+  top: 30%;
+  right: 5%;
+  width: 80vw;
+  height: 65vw;
+  max-width: 1200px;
+  max-height: 900px;
+  background: radial-gradient(
+    circle,
+    rgba(229, 185, 103, 0.1) 0%,
+    rgba(180, 138, 70, 0.04) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(60px);
+}
+
+/* =========================================================
+   TWO-COLUMN CONTAINER: SIDEBAR + 10-CARD GRID
+   ========================================================= */
+
+.gallery-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1680px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+@media (min-width: 1440px) {
+  .gallery-container {
+    grid-template-columns: 330px 1fr;
+    gap: 48px;
+  }
+}
+
+@media (min-width: 1700px) {
+  .gallery-container {
+    grid-template-columns: 350px 1fr;
+    gap: 56px;
+  }
+}
+
+/* =========================================================
+   LEFT SIDEBAR: LABEL, HEADING, DESCRIPTION, CTA & HINT
+   Kept fixed at the top of the section; does not move downward
+   ========================================================= */
+
+.collection-sidebar {
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+  padding-bottom: 24px;
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+
+/* Small Gold Label: MY ART COLLECTION */
+.collection-eyebrow-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collection-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e8b965;
+  box-shadow: 0 0 10px rgba(232, 185, 101, 0.85);
+}
+
+.collection-eyebrow {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #e8b965;
+  font-weight: 600;
+}
+
+/* Heading: My Art Collection. */
+.collection-heading {
+  margin: 0 0 24px 0;
+  line-height: 1.08;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+}
+
+.heading-part-1 {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.6rem, 3.8vw, 4.2rem);
+  font-weight: 400;
+  color: #f7f3ec;
+  letter-spacing: 0.5px;
+}
+
+.collection-heading-script {
+  display: inline-block;
+  font-family: "Alex Brush", cursive;
+  font-size: clamp(3.2rem, 4.8vw, 5.4rem);
+  font-weight: 400;
+  color: #e8b965;
+  text-shadow: 0 0 30px rgba(232, 185, 101, 0.38);
+  transform: rotate(-1.5deg) translateY(-2px);
+}
+
+/* Short Description */
+.collection-description {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.9rem, 0.98vw, 1.02rem);
+  line-height: 1.8;
+  color: rgba(244, 239, 230, 0.72);
+  font-weight: 300;
+  margin: 0 0 34px 0;
+  max-width: 340px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+/* CTA & Drag Hint Wrap */
+.collection-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+/* VIEW ALL Button with circular arrow */
+.collection-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px 10px 24px;
+  border-radius: 40px;
+  border: 1px solid rgba(232, 185, 101, 0.65);
+  background: rgba(26, 20, 14, 0.7);
+  color: #f7f3ec;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4),
+              inset 0 0 12px rgba(232, 185, 101, 0.08);
+}
+
+.collection-view-all-btn:hover {
+  background: rgba(45, 33, 20, 0.9);
+  border-color: #f0c97d;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232, 185, 101, 0.25),
+              inset 0 0 16px rgba(232, 185, 101, 0.16);
+}
+
+.btn-label-text {
+  letter-spacing: 2px;
+}
+
+.btn-arrow-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(232, 185, 101, 0.22);
+  border: 1px solid rgba(232, 185, 101, 0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #e8b965;
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.btn-arrow-circle svg {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collection-view-all-btn[aria-expanded="true"] .btn-arrow-circle svg {
+  transform: rotate(-90deg);
+}
+
+.collection-view-all-btn:hover .btn-arrow-circle {
+  transform: translateX(3px);
+  background: #e8b965;
+  color: #120e09;
+}
+
+/* Drag cards to reorder hint */
+.collection-drag-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.6px;
+  color: rgba(244, 239, 230, 0.55);
+  font-weight: 400;
+  user-select: none;
+}
+
+.drag-hint-icon {
+  color: #e8b965;
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* =========================================================
+   RIGHT STAGE: CLEAN ARTWORK GRID ALIGNED FROM TOP
+   All cards visible together, expanding downwards on right side
+   ========================================================= */
+
+.collection-grid-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  user-select: none;
+  perspective: 1200px;
+  align-self: start;
+}
+
+/* Overhead subtle golden illumination beam */
+.collection-overhead-glow {
+  position: absolute;
+  top: -60px;
+  left: 20%;
+  right: 20%;
+  height: 180px;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(232, 185, 101, 0.18) 0%,
+    rgba(232, 185, 101, 0.05) 50%,
+    transparent 80%
+  );
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(20px);
+}
+
+/* Artwork Cards Grid: exactly 5 columns x 2 rows (expands to 3 rows on View All) */
+.collection-cards-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1440px) {
+  .collection-cards-grid {
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1680px) {
+  .collection-cards-grid {
+    gap: 18px;
+  }
+}
+
+/* =========================================================
+   INDIVIDUAL ARTWORK CARD
+   - Museum finish with subtle 3D tilt
+   - Warm golden glow on hover
+   - Drag-and-drop handles & caption pills
+   ========================================================= */
+
+.art-collection-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 10 / 14;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  border-radius: 8px;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease;
+  outline: none;
+  transform-style: preserve-3d;
+}
+
+.art-collection-card:active {
+  cursor: grabbing;
+}
+
+/* Subtle 3D tilt & gentle gold glow on hover (no excessive rotation) */
+.art-collection-card:hover {
+  transform: translateY(-6px) scale(1.025);
+  z-index: 10;
+}
+
+/* Outer bezel / frame */
+.card-outer-bezel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: #110e0a;
+  border: 1px solid rgba(214, 184, 120, 0.22);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.75),
+    0 2px 8px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 240, 200, 0.12);
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.art-collection-card:hover .card-outer-bezel {
+  border-color: rgba(232, 185, 101, 0.65);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.85),
+    0 0 24px rgba(232, 185, 101, 0.28),
+    inset 0 1px 0 rgba(255, 240, 200, 0.3);
+}
+
+/* Top hairline rim glow */
+.card-top-rim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(240, 201, 125, 0.6) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* =========================================================
+   FIRST CARD SIGNATURE FEATURED HIGHLIGHT (as in reference)
+   The Boy portrait in the reference has an illuminated gold rim
+   ========================================================= */
+
+.art-collection-card.is-featured-first .card-outer-bezel {
+  border: 2px solid #e8b965;
+  box-shadow:
+    0 0 28px rgba(232, 185, 101, 0.42),
+    0 16px 36px rgba(0, 0, 0, 0.82),
+    inset 0 0 12px rgba(232, 185, 101, 0.18);
+}
+
+.art-collection-card.is-featured-first:hover .card-outer-bezel {
+  border-color: #f7d28c;
+  box-shadow:
+    0 0 36px rgba(232, 185, 101, 0.65),
+    0 22px 46px rgba(0, 0, 0, 0.9),
+    inset 0 0 16px rgba(232, 185, 101, 0.25);
+}
+
+/* Drag handle badge in top-left corner */
+.card-drag-handle {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(14, 11, 8, 0.78);
+  border: 1px solid rgba(232, 185, 101, 0.45);
+  color: #e8b965;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  transition: all 0.25s ease;
+  pointer-events: none;
+}
+
+.art-collection-card:hover .card-drag-handle {
+  background: rgba(28, 20, 12, 0.9);
+  border-color: #e8b965;
+  color: #fff;
+  transform: scale(1.08);
+}
+
+/* Artwork image container */
+.card-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #14110d;
+}
+
+.card-artwork-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: brightness(1.02) contrast(1.04);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+}
+
+.art-collection-card:hover .card-artwork-image {
+  transform: scale(1.04);
+  filter: brightness(1.07) contrast(1.06);
+}
+
+/* Protective glass glare reflection */
+.card-glass-reflection {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.02) 28%,
+    transparent 55%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Bottom caption pill label */
+.card-caption-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: auto;
+  max-width: calc(100% - 16px);
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(12, 9, 7, 0.85);
+  border: 1px solid rgba(214, 184, 120, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.art-collection-card:hover .card-caption-pill {
+  background: rgba(18, 14, 10, 0.95);
+  border-color: rgba(232, 185, 101, 0.6);
+}
+
+.caption-title-text {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  color: #f7f3ec;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* =========================================================
+   POLISHED FLOOR REFLECTION ZONE (beneath Row 2)
+   Warm cinematic gold floor reflections matching reference
+   ========================================================= */
+
+.collection-floor-reflection-zone {
+  position: relative;
+  width: 100%;
+  height: 55px;
+  margin-top: 10px;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(232, 185, 101, 0.16) 0%,
+      rgba(180, 138, 70, 0.05) 45%,
+      transparent 75%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(232, 185, 101, 0.08) 0%,
+      transparent 100%
+    );
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* =========================================================
+   DRAG-AND-DROP REORDERING STATES
+   ========================================================= */
+
+.art-collection-card.is-dragging {
+  transform: perspective(800px) translateZ(35px) translateY(-10px) scale(1.06) !important;
+  z-index: 100 !important;
+  opacity: 0.95;
+  cursor: grabbing !important;
+}
+
+.art-collection-card.is-dragging .card-outer-bezel {
+  border: 2px solid #e8b965 !important;
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.95),
+    0 0 35px rgba(232, 185, 101, 0.65),
+    inset 0 0 12px rgba(232, 185, 101, 0.3) !important;
+}
+
+.art-collection-card.is-drag-over {
+  transform: scale(0.96) !important;
+  z-index: 20;
+}
+
+.art-collection-card.is-drag-over .card-outer-bezel {
+  border: 2px dashed #e8b965 !important;
+  background: rgba(232, 185, 101, 0.14) !important;
+  box-shadow:
+    0 0 24px rgba(232, 185, 101, 0.4),
+    inset 0 0 14px rgba(232, 185, 101, 0.2) !important;
+}
+
+/* =========================================================
+   SCROLL ENTRANCE ANIMATION FOR SIDEBAR
+   ========================================================= */
+
+.gallery-section.is-visible .collection-eyebrow-wrap,
+.gallery-section.is-visible .collection-heading,
+.gallery-section.is-visible .collection-description,
+.gallery-section.is-visible .collection-cta-wrap {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   LIGHTBOX MODAL FOR FULL-RESOLUTION ARTWORK INSPECTION
+   ========================================================= */
+
+.gallery-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(7, 6, 5, 0.93);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.gallery-modal-content {
+  position: relative;
+  max-width: 840px;
+  max-height: 92vh;
+  width: 100%;
+  background: #110e0b;
+  border: 1px solid rgba(232, 185, 101, 0.4);
+  border-radius: 12px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.95),
+    0 0 35px rgba(232, 185, 101, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalContentZoom 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalContentZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 185, 101, 0.45);
+  background: rgba(14, 11, 8, 0.85);
+  color: #e8b965;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.25s ease;
+}
+
+.modal-close-btn:hover {
+  background: rgba(30, 22, 14, 0.95);
+  border-color: #e8b965;
+  color: #ffffff;
+  transform: rotate(90deg) scale(1.08);
+}
+
+.modal-image-container {
+  width: 100%;
+  height: 65vh;
+  max-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #090807;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.modal-art-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.modal-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #14110d;
+  border-top: 1px solid rgba(232, 185, 101, 0.2);
+}
+
+.modal-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #f7f3ec;
+  margin: 0 0 3px 0;
+}
+
+.modal-medium {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #e8b965;
+  font-weight: 500;
+}
+
+.modal-artist-signature {
+  font-family: "Alex Brush", cursive;
+  font-size: 1.7rem;
+  color: #e8b965;
+  opacity: 0.88;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+/* Large tablets / medium desktop (1024px - 1279px) */
+@media (max-width: 1279px) {
+  .gallery-container {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .collection-cards-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .caption-title-text {
+    font-size: 9.5px;
+  }
+}
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+  .gallery-section {
+    padding: 100px 5vw 80px;
+  }
+
+  .gallery-container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .collection-sidebar {
+    max-width: 580px;
+    padding-bottom: 0;
+    position: static;
+    top: auto;
+    align-self: auto;
+  }
+
+  .collection-cards-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* Mobile landscape / compact tablet (580px - 767px) */
+@media (max-width: 767px) {
+  .collection-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .art-collection-card {
+    aspect-ratio: 10 / 14;
+  }
+}
+
+/* Mobile portrait (< 580px) */
+@media (max-width: 579px) {
+  .gallery-section {
+    padding: 85px 5vw 70px;
+  }
+
+  .collection-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .collection-view-all-btn {
+    padding: 9px 12px 9px 20px;
+    font-size: 11px;
+  }
+
+  .btn-arrow-circle {
+    width: 24px;
+    height: 24px;
+  }
+
+  .modal-image-container {
+    height: 50vh;
+    padding: 10px;
+  }
+
+  .modal-caption-bar {
+    padding: 12px 16px;
+  }
+
+  .modal-title {
+    font-size: 1.15rem;
+  }
+}

@@ -1,0 +1,31 @@
+/* =========================================================
+   HERO SCENE – 3D Canvas Container
+   Dark cinematic art studio aesthetic
+   ========================================================= */
+
+.hero-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: auto;
+  user-select: none;
+  z-index: 1;
+}
+
+.hero-scene > div {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+}
+
+.hero-scene canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  outline: none;
+  cursor: default;
+}

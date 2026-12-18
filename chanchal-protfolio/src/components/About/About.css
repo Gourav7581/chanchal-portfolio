@@ -1,0 +1,643 @@
+/* =========================================================
+   ABOUT THE ARTIST SECTION
+   Matching the Reference Portfolio Design System:
+   - Deep charcoal dark gallery atmosphere
+   - Script calligraphy heading accent (Alex Brush)
+   - 3-column composition (Left content, Center 3D easel, Right 4 cards)
+   - Translucent glass cards with circular gold badges
+   - Pinned handwritten studio note
+   - Subtle gold hairline borders and warm ambient glow
+   ========================================================= */
+
+.about-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 175px 5vw 120px;
+  scroll-margin-top: 110px;
+  background-color: #0c0a08;
+  color: #f5efe6;
+  overflow: hidden;
+  box-sizing: border-box;
+  z-index: 2;
+  isolation: isolate;
+}
+
+/* =========================================================
+   BACKGROUND CINEMATIC VIDEO LAYER (Matching Hero)
+   ========================================================= */
+
+.about-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.about-bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%) scale(1);
+  object-fit: cover;
+  object-position: center 44%;
+  filter: brightness(1.22) contrast(1.02) saturate(1.04);
+  animation: aboutVideoZoom 32s ease-in-out infinite alternate;
+}
+
+@keyframes aboutVideoZoom {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+/* Multi-layered soft dark gradient overlay — keeps text readable without over-darkening the video */
+.about-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    /* Left side dark gradient covering biography text */
+    linear-gradient(
+      90deg,
+      rgba(12, 10, 8, 0.88) 0%,
+      rgba(12, 10, 8, 0.76) 22%,
+      rgba(12, 10, 8, 0.40) 38%,
+      rgba(12, 10, 8, 0.08) 50%,
+      transparent 60%
+    ),
+    /* Right side soft dark gradient supporting skill cards */
+    linear-gradient(
+      270deg,
+      rgba(12, 10, 8, 0.65) 0%,
+      rgba(12, 10, 8, 0.38) 20%,
+      rgba(12, 10, 8, 0.10) 34%,
+      transparent 48%
+    ),
+    /* Top edge soft fade for seamless Hero transition without line */
+    linear-gradient(
+      180deg,
+      rgba(12, 10, 8, 0.55) 0%,
+      transparent 20%
+    ),
+    /* Bottom edge soft fade for transition to artwork section */
+    linear-gradient(
+      0deg,
+      rgba(12, 10, 8, 0.65) 0%,
+      transparent 22%
+    );
+}
+
+/* Soft golden lighting and subtle edge softening — no heavy dark corners */
+.about-video-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    /* Focused warm golden studio spotlight illuminating the scene */
+    radial-gradient(
+      ellipse at 52% 48%,
+      rgba(223, 178, 106, 0.16) 0%,
+      rgba(201, 155, 75, 0.06) 48%,
+      transparent 74%
+    ),
+    /* Gentle peripheral edge softening — soft natural falloff without heavy black corners */
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 55%,
+      rgba(12, 10, 8, 0.18) 80%,
+      rgba(12, 10, 8, 0.45) 100%
+    );
+}
+
+/* Atmospheric warm studio glow in the background */
+.about-ambient-glow {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85vw;
+  height: 65vw;
+  max-width: 1200px;
+  max-height: 850px;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(223, 178, 106, 0.08) 0%,
+    rgba(180, 138, 70, 0.03) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(50px);
+}
+
+/* =========================================================
+   3-COLUMN EDITORIAL GRID
+   ========================================================= */
+
+.about-layout-grid {
+  position: relative;
+  z-index: 3;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr 0.95fr;
+  gap: clamp(28px, 3vw, 44px);
+  align-items: center;
+}
+
+/* =========================================================
+   ZONE 1: LEFT COLUMN (CONTENT & CREDENTIALS)
+   ========================================================= */
+
+.about-left-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Eyebrow badge */
+.about-eyebrow-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eyebrow-accent-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #dfb26a;
+  box-shadow: 0 0 10px rgba(223, 178, 106, 0.8);
+}
+
+.eyebrow-text {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #dfb26a;
+  font-weight: 600;
+}
+
+/* Main Heading with Script Accent matching reference */
+.about-heading {
+  margin: 0 0 18px 0;
+  line-height: 1.25;
+  padding-top: 8px;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+}
+
+.heading-main {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.6rem, 3.8vw, 4.2rem);
+  font-weight: 400;
+  color: #f7f3ec;
+  letter-spacing: 1px;
+}
+
+.heading-script {
+  display: inline-block;
+  font-family: "Alex Brush", cursive;
+  font-size: clamp(3.2rem, 4.8vw, 5.4rem);
+  font-weight: 400;
+  color: #dfb26a;
+  text-shadow: 0 0 25px rgba(223, 178, 106, 0.25);
+  transform: rotate(-1.5deg) translateY(-4px);
+}
+
+/* Supporting Quote */
+.about-quote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-style: italic;
+  font-weight: 300;
+  color: #d8cfc0;
+  line-height: 1.45;
+  margin: 0 0 24px 0;
+  padding-left: 18px;
+  border-left: 1px solid rgba(214, 184, 120, 0.45);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+}
+
+/* Factual Bio */
+.about-bio {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.92rem, 1.02vw, 1.02rem);
+  line-height: 1.85;
+  color: rgba(244, 239, 230, 0.74);
+  font-weight: 300;
+  margin: 0 0 30px 0;
+  max-width: 440px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.32s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.32s;
+}
+
+/* Credentials (Education & Location) */
+.about-credentials {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 34px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.42s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.42s;
+}
+
+.credential-pill {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  min-height: 50px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 470px;
+  background: rgba(18, 15, 12, 0.65);
+  border: 1px solid rgba(214, 184, 120, 0.22);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.credential-pill:hover {
+  border-color: rgba(214, 184, 120, 0.45);
+  background: rgba(26, 21, 17, 0.8);
+  transform: translateX(3px);
+}
+
+.credential-label {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #dfb26a;
+  font-weight: 600;
+  min-width: 82px;
+  flex-shrink: 0;
+}
+
+.credential-value {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(244, 239, 230, 0.9);
+  font-weight: 400;
+  flex: 1;
+}
+
+.credential-value em {
+  font-style: normal;
+  color: #f7f3ec;
+  font-weight: 500;
+}
+
+/* CTA Button matching "My Journey →" in reference */
+.about-action-wrap {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.52s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.52s;
+}
+
+.about-journey-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 22px;
+  border-radius: 30px;
+  border: 1px solid rgba(214, 184, 120, 0.45);
+  background: rgba(214, 184, 120, 0.06);
+  color: #f5efe6;
+  text-decoration: none;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.about-journey-button:hover {
+  background: rgba(214, 184, 120, 0.16);
+  border-color: #dfb26a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(223, 178, 106, 0.15);
+}
+
+.journey-arrow-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 184, 120, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dfb26a;
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.about-journey-button:hover .journey-arrow-circle {
+  transform: translateX(3px);
+  background: rgba(214, 184, 120, 0.2);
+  border-color: #dfb26a;
+}
+
+/* =========================================================
+   ZONE 2: CENTER COLUMN (OPEN VISUAL STAGE FOR BG VIDEO)
+   ========================================================= */
+
+.about-center-col {
+  position: relative;
+  min-height: 480px;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* =========================================================
+   ZONE 3: RIGHT COLUMN (4 EVENLY SPACED SKILL CARDS)
+   ========================================================= */
+
+.about-right-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+
+.skills-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+/* Dark glass skill card evenly aligned with matching height */
+.skill-glass-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  min-height: 80px;
+  box-sizing: border-box;
+  background: rgba(20, 17, 14, 0.65);
+  border: 1px solid rgba(214, 184, 120, 0.16);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+  cursor: default;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.about-section.is-visible .skill-glass-card {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(0.35s + var(--card-stagger)),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(0.35s + var(--card-stagger)),
+              background 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.skill-glass-card:hover {
+  transform: translateX(-8px);
+  border-color: rgba(214, 184, 120, 0.5);
+  background: rgba(30, 26, 22, 0.85);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(223, 178, 106, 0.08);
+}
+
+/* Circular icon badge */
+.skill-icon-badge {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 184, 120, 0.4);
+  background: rgba(214, 184, 120, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dfb26a;
+  transition: all 0.35s ease;
+}
+
+.skill-glass-card:hover .skill-icon-badge {
+  border-color: #dfb26a;
+  background: rgba(214, 184, 120, 0.18);
+  transform: scale(1.08) rotate(5deg);
+  box-shadow: 0 0 16px rgba(223, 178, 106, 0.25);
+}
+
+.skill-text-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.skill-card-title {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: #f7f3ec;
+  margin: 0;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.skill-glass-card:hover .skill-card-title {
+  color: #fff9ee;
+}
+
+.skill-card-subtitle {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  color: rgba(244, 239, 230, 0.5);
+  font-weight: 300;
+  letter-spacing: 0.3px;
+  transition: color 0.3s ease;
+}
+
+.skill-glass-card:hover .skill-card-subtitle {
+  color: rgba(223, 178, 106, 0.85);
+}
+
+/* =========================================================
+   SCROLL REVEAL ACTIVATION
+   ========================================================= */
+
+.about-section.is-visible .about-eyebrow-box,
+.about-section.is-visible .about-heading,
+.about-section.is-visible .about-quote,
+.about-section.is-visible .about-bio,
+.about-section.is-visible .about-credentials,
+.about-section.is-visible .about-action-wrap {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-section.is-visible .about-center-col {
+  opacity: 1;
+}
+
+/* =========================================================
+   RESPONSIVE LAYOUT
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .about-section {
+    padding: 155px 5vw 100px;
+  }
+
+  .about-layout-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .about-center-col {
+    display: none;
+  }
+
+  .about-right-col {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+
+  .skills-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .skill-glass-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 900px) {
+  .about-section {
+    padding: 140px 6vw 90px;
+    scroll-margin-top: 100px;
+  }
+
+  /* Overlay on tablet screens: soft darkening so stacked text remains crisp while video shines through */
+  .about-video-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(12, 10, 8, 0.78) 0%,
+        rgba(12, 10, 8, 0.55) 35%,
+        rgba(12, 10, 8, 0.58) 70%,
+        rgba(12, 10, 8, 0.82) 100%
+      );
+  }
+
+  .about-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .about-center-col {
+    display: none;
+  }
+
+  .about-right-col {
+    order: 3;
+    margin-top: 0;
+  }
+
+  .skills-stack {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  .about-section {
+    padding: 125px 5vw 70px;
+    scroll-margin-top: 90px;
+  }
+
+  .about-layout-grid {
+    gap: 36px;
+  }
+
+  /* Balanced mobile darkening preserving text readability without dark murky corners */
+  .about-video-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(12, 10, 8, 0.82) 0%,
+        rgba(12, 10, 8, 0.62) 40%,
+        rgba(12, 10, 8, 0.65) 75%,
+        rgba(12, 10, 8, 0.86) 100%
+      );
+  }
+
+  .about-bio {
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  .credential-pill {
+    padding: 11px 16px;
+    min-height: 46px;
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .credential-label {
+    min-width: 72px;
+    font-size: 8.5px;
+    letter-spacing: 1.5px;
+  }
+
+  .credential-value {
+    font-size: 11.5px;
+  }
+
+  .skill-glass-card {
+    padding: 14px 16px;
+    min-height: 72px;
+    gap: 14px;
+  }
+
+  .skill-icon-badge {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+  }
+}

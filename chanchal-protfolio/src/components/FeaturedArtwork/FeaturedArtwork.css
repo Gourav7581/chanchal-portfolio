@@ -1,0 +1,893 @@
+/* =========================================================
+   FEATURED ARTWORK SECTION — 3D Gallery Installation Carousel
+   - Deep cinematic noir studio atmosphere
+   - Warm gold and cream editorial typography on left
+   - Smooth 3D rotational carousel with physical inertia
+   - 4-second auto-scroll with hover pause
+   - Elegant gold rim lighting and realistic floor reflection
+   - Responsive, contained, and accessible
+   ========================================================= */
+
+.featured-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 130px 5vw 100px;
+  background-color: #080706;
+  color: #f5efe6;
+  overflow: hidden;
+  box-sizing: border-box;
+  z-index: 3;
+  isolation: isolate;
+}
+
+/* Atmospheric warm gallery illumination vignette */
+.featured-ambient-vignette {
+  position: absolute;
+  top: 35%;
+  right: 15%;
+  width: 75vw;
+  height: 65vw;
+  max-width: 1050px;
+  max-height: 900px;
+  background: radial-gradient(
+    circle,
+    rgba(223, 178, 106, 0.08) 0%,
+    rgba(180, 138, 70, 0.025) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(50px);
+}
+
+/* =========================================================
+   TWO-COLUMN EDITORIAL & GALLERY INSTALLATION GRID
+   ========================================================= */
+
+.featured-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1520px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+@media (min-width: 1600px) {
+  .featured-container {
+    grid-template-columns: 450px 1fr;
+    gap: 70px;
+  }
+}
+
+/* =========================================================
+   LEFT COLUMN: EDITORIAL CONTENT & CTA
+   ========================================================= */
+
+.featured-text-col {
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+
+/* Eyebrow */
+.featured-eyebrow-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.featured-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #dfb26a;
+  box-shadow: 0 0 10px rgba(223, 178, 106, 0.85);
+}
+
+.featured-eyebrow {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #dfb26a;
+  font-weight: 600;
+}
+
+/* Main Heading */
+.featured-heading {
+  margin: 0 0 24px 0;
+  line-height: 1.12;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+}
+
+.heading-line-1 {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.4rem, 3.4vw, 3.8rem);
+  font-weight: 400;
+  color: #f7f3ec;
+  letter-spacing: 0.5px;
+}
+
+.heading-line-2 {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.4rem, 3.4vw, 3.8rem);
+  font-weight: 400;
+  color: #f7f3ec;
+  letter-spacing: 0.5px;
+}
+
+.featured-script {
+  display: inline-block;
+  font-family: "Alex Brush", cursive;
+  font-size: clamp(3.0rem, 4.4vw, 4.8rem);
+  font-weight: 400;
+  color: #dfb26a;
+  text-shadow: 0 0 25px rgba(223, 178, 106, 0.3);
+  transform: rotate(-1.5deg) translateY(-2px);
+  margin-left: 6px;
+}
+
+/* Description */
+.featured-description {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.92rem, 1.0vw, 1.02rem);
+  line-height: 1.85;
+  color: rgba(244, 239, 230, 0.74);
+  font-weight: 300;
+  margin: 0 0 34px 0;
+  max-width: 440px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+}
+
+/* CTA Button matching reference "View All Drawings →" */
+.featured-cta-wrap {
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.32s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.32s;
+}
+
+.featured-gallery-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: 1px solid rgba(214, 184, 120, 0.45);
+  background: rgba(214, 184, 120, 0.06);
+  color: #f5efe6;
+  text-decoration: none;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.featured-gallery-btn:hover {
+  background: rgba(214, 184, 120, 0.16);
+  border-color: #dfb26a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(223, 178, 106, 0.18);
+}
+
+.btn-arrow-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 184, 120, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dfb26a;
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.featured-gallery-btn:hover .btn-arrow-circle {
+  transform: translateX(3px);
+  background: rgba(214, 184, 120, 0.2);
+  border-color: #dfb26a;
+}
+
+/* Medium tag pill */
+.featured-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(22, 19, 16, 0.65);
+  border: 1px solid rgba(214, 184, 120, 0.2);
+  width: fit-content;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.42s,
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.42s;
+}
+
+.meta-tag-label {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #dfb26a;
+  font-weight: 600;
+}
+
+.meta-tag-value {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  color: #eee7dc;
+  font-weight: 400;
+}
+
+/* =========================================================
+   RIGHT COLUMN: GALLERY INSTALLATION STAGE
+   ========================================================= */
+
+.gallery-installation-stage {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.gallery-installation-stage:active {
+  cursor: grabbing;
+}
+
+/* Overhead warm golden spotlight beam */
+.gallery-overhead-spotlight {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 380px;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(223, 178, 106, 0.22) 0%,
+    rgba(214, 184, 120, 0.08) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ambient halo glow behind the frame */
+.gallery-ambient-halo {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 540px;
+  height: 480px;
+  background: radial-gradient(
+    circle,
+    rgba(223, 178, 106, 0.16) 0%,
+    rgba(180, 138, 70, 0.05) 50%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(28px);
+}
+
+/* Floating golden sparkles */
+.gallery-sparkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe3a0;
+  box-shadow: 0 0 8px rgba(255, 227, 160, 0.8);
+  pointer-events: none;
+  z-index: 5;
+  animation: sparkleFloat 6s ease-in-out infinite;
+}
+
+.sparkle-1 {
+  top: 25%;
+  left: 30%;
+  animation-delay: 0s;
+}
+
+.sparkle-2 {
+  top: 35%;
+  right: 26%;
+  animation-delay: 2s;
+}
+
+.sparkle-3 {
+  top: 60%;
+  left: 42%;
+  animation-delay: 4s;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-16px) scale(1.3);
+    opacity: 0.85;
+  }
+}
+
+/* =========================================================
+   3D ARTWORK ARENA (Smooth Lerp Mouse Parallax Tilt)
+   ========================================================= */
+
+.gallery-depth-arena {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* =========================================================
+   CAROUSEL ARTWORK CARDS & 3D ROTATION SLOTS
+   ========================================================= */
+
+.carousel-artwork-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 370px;
+  height: 480px;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.65s;
+  will-change: transform, opacity;
+  box-sizing: border-box;
+}
+
+/* ─── CENTER SLOT (Main Active Artwork) ─── */
+.carousel-artwork-card.slot-center {
+  transform: translate(-50%, -50%) translateZ(0) rotateY(0deg) scale(1);
+  opacity: 1;
+  z-index: 5;
+  pointer-events: auto;
+  cursor: default;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 25px rgba(223, 178, 106, 0.2));
+}
+
+/* ─── LEFT SLOT (Companion Left, Tilted, Dimmed) ─── */
+.carousel-artwork-card.slot-left {
+  transform: translate(-50%, -50%) translateX(-225px) translateZ(-95px) rotateY(22deg) scale(0.78);
+  opacity: 0.44;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: brightness(0.68) contrast(0.95);
+}
+
+.carousel-artwork-card.slot-left:hover {
+  opacity: 0.72;
+  filter: brightness(0.85) contrast(1);
+  transform: translate(-50%, -50%) translateX(-210px) translateZ(-75px) rotateY(18deg) scale(0.82);
+}
+
+/* ─── RIGHT SLOT (Companion Right, Tilted, Dimmed) ─── */
+.carousel-artwork-card.slot-right {
+  transform: translate(-50%, -50%) translateX(225px) translateZ(-95px) rotateY(-22deg) scale(0.78);
+  opacity: 0.44;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: brightness(0.68) contrast(0.95);
+}
+
+.carousel-artwork-card.slot-right:hover {
+  opacity: 0.72;
+  filter: brightness(0.85) contrast(1);
+  transform: translate(-50%, -50%) translateX(210px) translateZ(-75px) rotateY(-18deg) scale(0.82);
+}
+
+/* ─── HIDDEN SLOT (Backstage, Smoothly cycles in) ─── */
+.carousel-artwork-card.slot-hidden {
+  transform: translate(-50%, -50%) translateZ(-160px) scale(0.55);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* =========================================================
+   FRAME MOULDING & ARTWORK DETAILS
+   ========================================================= */
+
+.installation-outer-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #14110d;
+  border-radius: 8px;
+  border: 2px solid rgba(223, 178, 106, 0.65);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.9),
+    0 10px 30px rgba(0, 0, 0, 0.7),
+    0 0 35px rgba(223, 178, 106, 0.2),
+    inset 0 0 0 1px rgba(255, 230, 168, 0.45);
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+/* Top rim light gleam catching the overhead spotlight */
+.frame-top-rim-highlight {
+  position: absolute;
+  top: -1px;
+  left: 5%;
+  right: 5%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 232, 168, 0.9) 25%,
+    rgba(255, 240, 195, 1) 50%,
+    rgba(255, 232, 168, 0.9) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 -2px 14px rgba(255, 227, 160, 0.65);
+  pointer-events: none;
+}
+
+/* Bottom rim light gleam touching the floor */
+.frame-bottom-rim-highlight {
+  position: absolute;
+  bottom: -1px;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 215, 115, 0.9) 25%,
+    rgba(255, 230, 155, 1) 50%,
+    rgba(255, 215, 115, 0.9) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 2px 18px rgba(255, 214, 115, 0.8);
+  pointer-events: none;
+}
+
+/* Inset Gold Fillet */
+.installation-gold-fillet {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  border: 1px solid rgba(223, 178, 106, 0.75);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6);
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+/* Archival Museum Matting */
+.installation-mat {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #191511;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+/* Large, crisp, correctly cropped artwork drawing */
+.installation-drawing-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 2px;
+  filter: brightness(1.16) contrast(1.05) saturate(1.02);
+  transition: opacity 0.35s ease;
+}
+
+/* Glass glare reflection across surface */
+.installation-glass-glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 30%,
+    transparent 55%
+  );
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Dimming overlay on companion side artworks */
+.companion-dim-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 7, 6, 0.35) 0%,
+    rgba(8, 7, 6, 0.58) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* =========================================================
+   REALISTIC FLOOR REFLECTION
+   ========================================================= */
+
+.installation-floor-reflection {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  margin-top: 4px;
+  pointer-events: none;
+  overflow: hidden;
+  transform: scaleY(-1);
+  opacity: 0.38;
+  filter: blur(2px) brightness(0.9);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 80%);
+  transition: opacity 0.5s ease;
+}
+
+.reflection-mirror-box {
+  position: relative;
+  width: 100%;
+  height: 240px;
+}
+
+.reflection-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.9);
+}
+
+.reflection-fade-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(8, 7, 6, 0.6) 50%,
+    rgba(8, 7, 6, 0.95) 100%
+  );
+}
+
+/* =========================================================
+   POLISHED GALLERY FLOOR BASE & GOLDEN SPOTLIGHT POOL
+   ========================================================= */
+
+.gallery-floor-base {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 620px;
+  height: 100px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.floor-golden-spotlight-pool {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 60px;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(223, 178, 106, 0.28) 0%,
+    rgba(214, 184, 120, 0.1) 45%,
+    transparent 72%
+  );
+  filter: blur(14px);
+}
+
+.floor-circular-gold-ring {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 440px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(223, 178, 106, 0.32);
+  box-shadow: 0 0 15px rgba(223, 178, 106, 0.2);
+}
+
+/* =========================================================
+   NAVIGATION CONTROLS: CIRCULAR ARROW BUTTONS
+   ========================================================= */
+
+.gallery-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(14, 11, 8, 0.72);
+  border: 1px solid rgba(214, 184, 120, 0.45);
+  color: #dfb26a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.gallery-nav-arrow:hover {
+  background: rgba(28, 22, 16, 0.95);
+  border-color: #e6c57e;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 0 20px rgba(223, 178, 106, 0.35);
+}
+
+.gallery-nav-arrow:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.nav-arrow-prev {
+  left: 6px;
+}
+
+.nav-arrow-next {
+  right: 6px;
+}
+
+/* =========================================================
+   PAGINATION DOTS (Centered on floor line below center frame)
+   ========================================================= */
+
+.gallery-pagination-dots {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.gallery-pagination-dot {
+  padding: 0;
+  border: none;
+  outline: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(245, 239, 230, 0.32);
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-pagination-dot:hover {
+  background: rgba(245, 239, 230, 0.65);
+  transform: scale(1.2);
+}
+
+.gallery-pagination-dot.active {
+  width: 22px;
+  height: 7px;
+  border-radius: 4px;
+  background: #dfb26a;
+  box-shadow: 0 0 12px rgba(223, 178, 106, 0.7);
+}
+
+/* =========================================================
+   SCROLL ENTRANCE ANIMATIONS
+   ========================================================= */
+
+.featured-section.is-visible .featured-eyebrow-wrap,
+.featured-section.is-visible .featured-heading,
+.featured-section.is-visible .featured-description,
+.featured-section.is-visible .featured-cta-wrap,
+.featured-section.is-visible .featured-meta-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   PREFERS REDUCED MOTION SUPPORT
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-artwork-card {
+    transition: opacity 0.4s ease !important;
+  }
+
+  .gallery-depth-arena {
+    transform: none !important;
+  }
+
+  .gallery-sparkle {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .featured-container {
+    grid-template-columns: 380px 1fr;
+    gap: 36px;
+  }
+
+  .gallery-installation-stage {
+    height: 560px;
+  }
+
+  .carousel-artwork-card {
+    width: 330px;
+    height: 430px;
+  }
+
+  .carousel-artwork-card.slot-left {
+    transform: translate(-50%, -50%) translateX(-185px) translateZ(-85px) rotateY(20deg) scale(0.78);
+  }
+
+  .carousel-artwork-card.slot-right {
+    transform: translate(-50%, -50%) translateX(185px) translateZ(-85px) rotateY(-20deg) scale(0.78);
+  }
+}
+
+@media (max-width: 980px) {
+  .featured-section {
+    padding: 110px 5vw 80px;
+  }
+
+  .featured-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .featured-text-col {
+    text-align: left;
+    max-width: 620px;
+  }
+
+  .gallery-installation-stage {
+    height: 540px;
+  }
+
+  .carousel-artwork-card {
+    width: 310px;
+    height: 410px;
+  }
+
+  .carousel-artwork-card.slot-left {
+    transform: translate(-50%, -50%) translateX(-160px) translateZ(-80px) rotateY(18deg) scale(0.75);
+  }
+
+  .carousel-artwork-card.slot-right {
+    transform: translate(-50%, -50%) translateX(160px) translateZ(-80px) rotateY(-18deg) scale(0.75);
+  }
+
+  .nav-arrow-prev {
+    left: 4px;
+  }
+
+  .nav-arrow-next {
+    right: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .featured-section {
+    padding: 95px 5vw 60px;
+  }
+
+  .gallery-installation-stage {
+    height: 470px;
+  }
+
+  .gallery-depth-arena {
+    max-width: 100%;
+    height: 430px;
+  }
+
+  .carousel-artwork-card {
+    width: 260px;
+    height: 350px;
+  }
+
+  .carousel-artwork-card.slot-left {
+    transform: translate(-50%, -50%) translateX(-110px) translateZ(-60px) rotateY(16deg) scale(0.72);
+    opacity: 0.35;
+  }
+
+  .carousel-artwork-card.slot-right {
+    transform: translate(-50%, -50%) translateX(110px) translateZ(-60px) rotateY(-16deg) scale(0.72);
+    opacity: 0.35;
+  }
+
+  .gallery-nav-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .gallery-nav-arrow svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .nav-arrow-prev {
+    left: 2px;
+  }
+
+  .nav-arrow-next {
+    right: 2px;
+  }
+
+  .gallery-pagination-dots {
+    bottom: 12px;
+    gap: 8px;
+  }
+
+  .gallery-pagination-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .gallery-pagination-dot.active {
+    width: 18px;
+    height: 6px;
+  }
+
+  .floor-golden-spotlight-pool {
+    width: 300px;
+  }
+
+  .floor-circular-gold-ring {
+    width: 280px;
+  }
+}
