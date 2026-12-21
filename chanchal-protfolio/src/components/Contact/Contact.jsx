@@ -62,7 +62,7 @@ export default function Contact() {
           <div className="contact-channel-stack">
             {/* WhatsApp */}
             <a
-              href="https://wa.me/919876543210"
+              href="https://wa.me/917737441012"
               target="_blank"
               rel="noopener noreferrer"
               className="contact-channel-card"
@@ -83,13 +83,13 @@ export default function Contact() {
               </div>
               <div className="channel-content">
                 <span className="channel-title">Chat on WhatsApp</span>
-                <span className="channel-val">+91 98765 43210</span>
+                <span className="channel-val">+91 77374 41012</span>
               </div>
             </a>
 
             {/* Email */}
             <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=chanchal.art%40gmail.com"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=rankawatchanchal16%40gmail.com"
               target="_blank"
               rel="noopener noreferrer"
               className="contact-channel-card"
@@ -111,13 +111,13 @@ export default function Contact() {
               </div>
               <div className="channel-content">
                 <span className="channel-title">Send an email</span>
-                <span className="channel-val">chanchal.art@gmail.com</span>
+                <span className="channel-val">rankawatchanchal16@gmail.com</span>
               </div>
             </a>
           </div>
           {/* Instagram */}
           <a
-            href="https://instagram.com/chanchal.art"
+            href="https://www.instagram.com/arti_st150?cnvx=MWxseWJseG4wMXVtag=="
             target="_blank"
             rel="noopener noreferrer"
             className="contact-instagram"
@@ -140,7 +140,7 @@ export default function Contact() {
             </div>
             <div className="channel-content">
               <span className="channel-title">Instagram &middot; </span>
-              <span className="channel-val">@chanchal.art</span>
+              <span className="channel-val">@arti_st150</span>
             </div>
           </a>
         </div>
