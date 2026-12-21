@@ -1,16 +1,8 @@
-/* =========================================================
-   CONTACT SECTION
-   - Full section background using: /images/contact-bg.jpg
-   - Dark black gradient overlays ensuring text and form legibility
-   - Natural blending into the dark gold/cream theme
-   - Separate right-side image panel removed completely
-   - Form, text, icons, and layout preserved and responsive
-   ========================================================= */
-
 .contact-section {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  display: grid;
+  align-items: center;
   padding: 120px 5vw 110px;
   background-color: #090706;
   background-image: url('/public/images/contact-bg.jpg');
@@ -24,7 +16,7 @@
   isolation: isolate;
 }
 
-/* Dark gradient overlay ensuring text and form legibility */
+/* Dark gradient overlay ensuring text legibility */
 .contact-section::after {
   content: "";
   position: absolute;
@@ -88,46 +80,18 @@
   filter: blur(55px);
 }
 
-/* =========================================================
-   TWO-COLUMN EDITORIAL & FORM CONTAINER
-   Leaves the right area open to show the natural desk background
-   ========================================================= */
 
 .contact-layout-container {
   position: relative;
   z-index: 2;
+  width: 100%;
   max-width: 1680px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 360px minmax(360px, 540px);
-  gap: 55px;
-  align-items: center;
+  margin: auto;
 }
-
-@media (min-width: 1440px) {
-  .contact-layout-container {
-    grid-template-columns: 380px minmax(380px, 560px);
-    gap: 65px;
-  }
-}
-
-@media (min-width: 1680px) {
-  .contact-layout-container {
-    grid-template-columns: 400px minmax(400px, 580px);
-    gap: 75px;
-  }
-}
-
-/* =========================================================
-   LEFT COLUMN: LABEL, HEADING, DESCRIPTION & CONTACT CHANNELS
-   ========================================================= */
 
 .contact-left-col {
-  display: flex;
-  flex-direction: column;
-  z-index: 2;
+  max-width: 650px;
 }
-
 /* Eyebrow Label: CONTACT */
 .contact-eyebrow-label {
   display: inline-block;
@@ -185,7 +149,7 @@
   color: rgba(247, 243, 236, 0.76);
   font-weight: 300;
   margin: 0 0 34px 0;
-  max-width: 340px;
+  max-width: 420px;
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
@@ -195,460 +159,92 @@
 /* Contact Details Channel Stack */
 .contact-channel-stack {
   display: flex;
-  flex-direction: column;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 14px;
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
               transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
 }
 
-.contact-channel-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.25s ease;
-  width: fit-content;
-}
 
-.contact-channel-card:hover {
-  transform: translateX(4px);
-}
-
-/* Circular gold icon badge */
-.channel-icon-ring {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(223, 178, 106, 0.6);
-  background: rgba(18, 14, 10, 0.85);
-  color: #dfb26a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow:
-    0 4px 14px rgba(0, 0, 0, 0.6),
-    inset 0 0 8px rgba(223, 178, 106, 0.1);
-  transition: all 0.3s ease;
-  flex-shrink: 0;
-}
-
-.contact-channel-card:hover .channel-icon-ring {
-  border-color: #dfb26a;
-  background: rgba(34, 24, 14, 0.95);
-  color: #ffffff;
-  box-shadow:
-    0 0 20px rgba(223, 178, 106, 0.35),
-    inset 0 0 12px rgba(223, 178, 106, 0.2);
-  transform: scale(1.05);
-}
-
-.channel-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.channel-title {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  font-size: 11.5px;
-  color: rgba(247, 243, 236, 0.82);
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.channel-val {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  font-size: 13.5px;
-  color: #dfb26a;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0.2px;
-}
-
-/* =========================================================
-   CENTER/RIGHT: PREMIUM DARK GLASS CONTACT FORM
-   ========================================================= */
-
-.contact-form-center-col {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  z-index: 2;
-}
-
-.contact-glass-form-card {
-  position: relative;
-  background: rgba(14, 11, 8, 0.82);
-  border: 1px solid rgba(223, 178, 106, 0.26);
-  border-radius: 14px;
-  padding: 34px 32px;
-  box-sizing: border-box;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.9),
-    0 4px 16px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 240, 200, 0.12);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.contact-glass-form-card:hover {
-  border-color: rgba(223, 178, 106, 0.42);
-  box-shadow:
-    0 28px 70px rgba(0, 0, 0, 0.95),
-    0 0 25px rgba(223, 178, 106, 0.1),
-    inset 0 1px 0 rgba(255, 240, 200, 0.18);
-}
-
-.contact-form-elements {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* Side by side row for Name & Email */
-.form-duo-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
-.form-input-block {
-  display: flex;
-  flex-direction: column;
-}
-
-.input-label {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: rgba(247, 243, 236, 0.88);
-  margin-bottom: 7px;
-  display: flex;
-  align-items: center;
-}
-
-.asterisk-mark {
-  color: #dfb26a;
-  margin-left: 3px;
-  font-size: 12px;
-}
-
-/* Text Inputs, Dropdown & Textarea */
-.text-input-field,
-.dropdown-select-field,
-.textarea-input-field {
-  width: 100%;
-  box-sizing: border-box;
-  background: rgba(10, 8, 6, 0.88);
-  border: 1px solid rgba(223, 178, 106, 0.28);
-  border-radius: 7px;
-  color: #f7f3ec;
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  font-size: 13px;
-  padding: 11px 14px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-  outline: none;
-}
-
-.text-input-field:focus,
-.dropdown-select-field:focus,
-.textarea-input-field:focus {
-  border-color: #dfb26a;
-  box-shadow: 0 0 14px rgba(223, 178, 106, 0.25);
-  background: rgba(16, 12, 9, 0.96);
-}
-
-.text-input-field::placeholder,
-.textarea-input-field::placeholder {
-  color: rgba(247, 243, 236, 0.35);
-}
-
-/* Custom Select Container */
-.select-input-container {
-  position: relative;
-  width: 100%;
-}
-
-.dropdown-select-field {
-  -webkit-appearance: none;
-  appearance: none;
-  padding-right: 36px;
-  cursor: pointer;
-}
-
-.dropdown-select-field option {
-  background: #120e0a;
-  color: #f7f3ec;
-  padding: 10px;
-}
-
-.dropdown-arrow-icon {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: #dfb26a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Custom File Uploader */
-.file-upload-box {
-  display: flex;
+.contact-channel-card, .contact-instagram {
+  display: inline-flex;
   align-items: center;
   gap: 12px;
-  background: rgba(10, 8, 6, 0.88);
-  border: 1px solid rgba(223, 178, 106, 0.28);
-  border-radius: 7px;
-  padding: 6px 10px;
-  cursor: pointer;
-  box-sizing: border-box;
-  transition: border-color 0.25s ease, background 0.25s ease;
+  color: #efc887;
+  text-decoration: none;
+  transition: background 200ms, color 200ms;
 }
 
-.file-upload-box:hover {
-  border-color: rgba(223, 178, 106, 0.5);
-  background: rgba(16, 12, 9, 0.94);
+.contact-channel-card {
+  padding: 15px 19px;
+  border-radius: 10px;
+  border: 1px solid #dfb26a;
+  background: #100c09dc;
 }
 
-.hidden-file-input {
-  display: none;
+.contact-channel-card:first-child {
+  color: #211608;
+  background: #dfb26a;
 }
 
-.choose-file-btn {
-  padding: 6px 14px;
-  border-radius: 5px;
-  background: rgba(30, 22, 14, 0.95);
-  border: 1px solid rgba(223, 178, 106, 0.45);
-  color: #f7f3ec;
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  font-size: 11.5px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
+.contact-channel-card:is(:hover, :focus-visible) {
+  background: #f4d297;
+  color: #211608;
 }
 
-.choose-file-btn:hover {
-  background: rgba(45, 33, 20, 1);
-  border-color: #dfb26a;
-  color: #dfb26a;
+.contact-channel-card .channel-content {
+  display: grid;
+  gap: 4px;
 }
 
-.selected-file-label {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  font-size: 12px;
-  color: rgba(247, 243, 236, 0.45);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  flex: 1;
-}
-
-.selected-file-label.has-active-file {
-  color: #dfb26a;
-}
-
-.remove-file-button {
-  background: none;
-  border: none;
-  color: rgba(247, 243, 236, 0.6);
-  font-size: 12px;
-  cursor: pointer;
-  padding: 4px;
+.contact-left-col .channel-icon-ring {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.2s ease;
 }
 
-.remove-file-button:hover {
-  color: #dfb26a;
-}
-
-/* Textarea Field */
-.textarea-input-field {
-  min-height: 95px;
-  resize: vertical;
-}
-
-/* Solid Warm Gold Full-Width Submit Button */
-.contact-submit-gold-btn {
-  width: 100%;
-  padding: 13.5px 20px;
-  border-radius: 7px;
-  border: none;
-  background: #dfa868;
-  color: #140e08;
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  font-size: 13.5px;
+.contact-left-col .channel-title {
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.3px;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 18px rgba(223, 168, 104, 0.35);
-  margin-top: 4px;
 }
 
-.contact-submit-gold-btn:hover {
-  background: #e8b678;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 26px rgba(223, 168, 104, 0.5);
-}
-
-.contact-submit-gold-btn:active {
-  transform: translateY(0);
-}
-
-/* Success Confirmation State */
-.contact-success-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 30px 14px;
-}
-
-.success-icon-badge {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(223, 178, 106, 0.6);
-  background: rgba(223, 178, 106, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
-  box-shadow: 0 0 24px rgba(223, 178, 106, 0.3);
-}
-
-.success-heading {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 2rem;
-  font-weight: 500;
-  color: #f7f3ec;
-  margin: 0 0 8px 0;
-}
-
-.success-copy {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  font-size: 13px;
-  line-height: 1.65;
-  color: rgba(247, 243, 236, 0.72);
-  max-width: 380px;
-  margin: 0 0 24px 0;
-}
-
-.success-reset-action {
-  padding: 10px 22px;
-  border-radius: 6px;
-  border: 1px solid rgba(223, 178, 106, 0.5);
-  background: rgba(223, 178, 106, 0.12);
-  color: #dfb26a;
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+.contact-left-col .channel-val {
   font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.25s ease;
+  overflow-wrap: anywhere;
 }
 
-.success-reset-action:hover {
-  background: #dfa868;
-  color: #120e0a;
+.contact-instagram {
+  margin-top: 24px;
+  padding: 8px 0;
 }
 
-/* =========================================================
-   SCROLL ENTRANCE REVEAL
-   ========================================================= */
+.contact-instagram:hover {
+  color: white;
+}
 
-.contact-section.is-visible .contact-eyebrow-label,
-.contact-section.is-visible .contact-heading,
-.contact-section.is-visible .contact-intro-description,
-.contact-section.is-visible .contact-channel-stack {
+.contact-section.is-visible :is(.contact-eyebrow-label, .contact-heading, .contact-intro-description, .contact-channel-stack) {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-/* =========================================================
-   RESPONSIVE DESIGN
-   ========================================================= */
-
-/* Tablet & Compact Desktop (768px - 1100px) */
-@media (max-width: 1100px) {
+@media (max-width: 720px) {
   .contact-section {
-    padding: 95px 5vw 80px;
-    background-position: center center;
+    padding: 92px 6vw 72px;
+    background-position: 75% center;
   }
 
-  .contact-layout-container {
-    grid-template-columns: 1fr;
-    max-width: 580px;
-    margin: 0 auto;
-    gap: 45px;
+  .contact-section::after {
+    background: linear-gradient(90deg, #090706f5, #09070699);
   }
 
-  .contact-left-col {
-    max-width: 100%;
-  }
-
-  .contact-intro-description {
-    max-width: 100%;
+  .contact-channel-stack {
+    flex-direction: column;
+    max-width: 340px;
   }
 }
 
-/* Mobile (< 768px) */
-@media (max-width: 767px) {
-  .contact-section {
-    padding: 80px 5vw 70px;
-    background-position: center center;
-  }
-
-  .contact-layout-container {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .form-duo-row {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .contact-glass-form-card {
-    padding: 24px 20px;
-  }
-}
-
-/* Small Smartphone (< 480px) */
-@media (max-width: 479px) {
-  .contact-section {
-    padding: 70px 4vw 60px;
-  }
-
-  .contact-glass-form-card {
-    padding: 20px 16px;
-  }
-
-  .heading-row-1,
-  .heading-row-2 {
-    font-size: 2.2rem;
-  }
-
-  .choose-file-btn {
-    padding: 5px 10px;
-    font-size: 11px;
-  }
-
-  .selected-file-label {
-    font-size: 11px;
-  }
-
-  .contact-submit-gold-btn {
-    padding: 12px 16px;
-    font-size: 13px;
+@media (prefers-reduced-motion: reduce) {
+  .contact-left-col > * {
+    transition: none;
   }
 }
